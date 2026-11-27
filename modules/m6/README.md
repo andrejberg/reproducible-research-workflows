@@ -81,8 +81,9 @@ carries this metadata, and discuss what is still missing.
    > Jorge López-Beceiro, Ramón Artiaga". Give the coordinates the attribute `units`:
    > "%", "°C" and "h".
 
-   Run it in the cell `# your task: labelled array …`. Show `od` in the cell's last line:
-   you should see its three dimensions, `glucose_pct: 4`, `temperature_c: 9` and
+   Run it in the cell `# your task: labelled array …`. A labelled array names its
+   dimensions and their values, so you select by glucose and temperature, not by
+   position. Show `od` in the cell's last line: you should see its three dimensions, `glucose_pct: 4`, `temperature_c: 9` and
    `time_h: 289`, and its attributes.
 2. Ask for the file, for example:
 
