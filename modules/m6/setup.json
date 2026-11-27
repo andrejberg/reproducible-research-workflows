@@ -1,0 +1,25 @@
+{
+  "experiment": "2026-11-10_ecoli-growth-glucose",
+  "download": [
+    {
+      "url": "https://zenodo.org/api/records/19416053/files/Repo0%C2%B71pct.xlsx/content",
+      "md5": "d4abd96f8b3cc135eba7f341308baec6",
+      "path": "data/raw/Repo0·1pct.xlsx"
+    },
+    {
+      "url": "https://zenodo.org/api/records/19416053/files/Repo0%C2%B75pct.xlsx/content",
+      "md5": "bf807e8d5ab42a8adbd863aa2d06d739",
+      "path": "data/raw/Repo0·5pct.xlsx"
+    },
+    {
+      "url": "https://zenodo.org/api/records/19416053/files/Repo1pct.xlsx/content",
+      "md5": "b52a4e3556b1d401799a4b43094bf2a5",
+      "path": "data/raw/Repo1pct.xlsx"
+    },
+    {
+      "url": "https://zenodo.org/api/records/19416053/files/Repo2pct.xlsx/content",
+      "md5": "4b23a459726b4e37260e89a9bf322e98",
+      "path": "data/raw/Repo2pct.xlsx"
+    }
+  ]
+}
