@@ -18,9 +18,9 @@ What does someone need to know to reuse these growth curves?
    5 minutes for 24 hours (see Data credit). The column `Average` is the mean of the
    eight wells, computed in the source workbook; `tcultivo (min)` is the culture time in
    minutes.
-2. `code/glucose_tables.ipynb` reads all 36 sheets of the four workbooks in `data/raw/`
-   with pandas, cleans them into one table and merges it with `data/raw/conditions.csv`,
-   which gives each sheet's glucose concentration and temperature.
+2. `code/glucose_tables.ipynb` reads the sheets of the workbooks in `data/raw/` with
+   pandas, cleans each sheet, merges in its glucose concentration and temperature from
+   `data/raw/conditions.csv`, and combines the sheets into one table.
 3. The same notebook stores the growth curves as a labelled array with xarray, with the
    source, units and licence as attributes, and saves it as a netCDF file.
 
@@ -40,8 +40,9 @@ What does someone need to know to reuse these growth curves?
 ## Data generated or processed
 
 - `data/processed/ecoli-growth-glucose-combined.csv`: the 36 sheets as one table, 10,404
-  readings, with the columns `time_min`, `od`, `time_h` (culture time rounded to the
-  nearest 5 minutes, in hours), `workbook` and `sheet`.
+  readings, with the columns `time_minutes`, `growth_av` (the optical density, mean of
+  eight wells), `time_h` (culture time rounded to the nearest 5 minutes, in hours),
+  `glucose_pct` and `temperature_c`.
 - `data/processed/ecoli-growth-glucose.nc`: the optical density as a labelled array
   (glucose concentration × temperature × time, 4 × 9 × 289), with its source, creators,
   licence and units, and the gaps in the source metadata, as attributes.

@@ -18,9 +18,9 @@ What does someone need to know to reuse these growth curves?
    5 minutes for 24 hours (see Data credit). The column `Average` is the mean of the
    eight wells, computed in the source workbook; `tcultivo (min)` is the culture time in
    minutes.
-2. `code/glucose_tables.ipynb` reads all 36 sheets of the four workbooks in `data/raw/`
-   with pandas, cleans them into one table and merges it with `data/raw/conditions.csv`,
-   which gives each sheet's glucose concentration and temperature.
+2. `code/glucose_tables.ipynb` reads the sheets of the workbooks in `data/raw/` with
+   pandas, cleans each sheet, merges in its glucose concentration and temperature from
+   `data/raw/conditions.csv`, and combines the sheets into one table.
 3. The same notebook stores the growth curves as a labelled array with xarray, with the
    source, units and licence as attributes, and saves it as a netCDF file.
 
