@@ -1,7 +1,9 @@
 # Research project template
 
-A reusable structure for documenting quantitative research. Copy this folder to start a
-project of your own.
+A reusable structure for documenting quantitative research. In the workshop,
+`python ~/setup_module.py` creates your project `work/rrw-workshop/` from this template,
+and each module adds its experiment to it. To start a project of your own, copy the folder
+`template/` of the teaching materials (`~/template/` in the lab).
 
 Each folder in `experiments/` is a self-contained experiment entry. It contains its own
 documentation, data, code and results.
@@ -9,9 +11,10 @@ documentation, data, code and results.
 ## Structure
 
 ```text
-project/
+rrw-workshop/
 ├── README.md
 ├── journal.md
+├── <MODULE>_INSTRUCTIONS.md
 ├── pyproject.toml
 ├── uv.lock
 ├── .gitignore
@@ -21,6 +24,8 @@ project/
 
 - `journal.md` is the chronological record of the project: decisions, progress, problems
   and next steps. The newest entry comes first.
+- `<MODULE>_INSTRUCTIONS.md`, for example `M1_INSTRUCTIONS.md`, holds the instructions of
+  a workshop module. The setup command adds it with the module's experiment.
 - `pyproject.toml` lists the packages of the software environment; `uv.lock` records the
   exact version of every package. The package manager uv writes both: never edit
   `uv.lock` by hand.
@@ -49,17 +54,26 @@ YYYY-MM-DD_experiment-name/
 - `data/raw/` holds original or copied source data. Never edit these files.
 - `data/processed/` holds derived data that can be recreated from raw data and code.
 - `code/` holds notebooks, scripts and configuration.
-- `results/` holds generated figures and tables.
+- `results/` holds generated outputs, such as figures and tables.
 
 An experiment never reads files from another experiment. If two experiments need the same
 data, each one copies it from `shared/data/` into its own `data/raw/`.
 
 ## Start a new experiment
 
-Run these commands from this folder, with your own date and a short name:
+A workshop module adds its experiment with `python ~/setup_module.py <module>`. For an
+experiment of your own, copy the template experiment in a terminal, with your own date and
+a short name:
 
 ```bash
+cd ~/work/rrw-workshop    # in the lab; elsewhere, go to your project folder
 cp -r experiments/YYYY-MM-DD_experiment-name experiments/2026-11-04_my-experiment
+```
+
+If the experiment uses data from `shared/data/`, copy it into the experiment's
+`data/raw/`, for example:
+
+```bash
 cp shared/data/ecoli-growth/raw/ecoli-growth-37c-1pct.csv experiments/2026-11-04_my-experiment/data/raw/
 ```
 
@@ -77,13 +91,14 @@ Then:
    `metadata.yml`.
 5. Record your observations and interpretation in `README.md`.
 6. Add a short entry at the top of `journal.md`.
-7. Commit the experiment folder in Git.
+7. Commit the experiment folder and `journal.md` in Git.
 
 ## Software environment
 
 `pyproject.toml` lists the packages this project needs, and `uv.lock` records the exact
 version of each one. The package manager uv reads both and installs the same environment
-on any machine. Run these commands in a terminal from this folder:
+on any machine. Run these commands in a terminal from this folder (in the lab:
+`cd ~/work/rrw-workshop`):
 
 ```bash
 uv sync                    # install the packages that uv.lock records
@@ -154,3 +169,4 @@ your browser. In both cases, choose the kernel "Python (rrw-workshop)" in your n
 
 The data in `shared/data/` is by González Siso et al., published under CC BY 4.0 at
 <https://doi.org/10.5281/zenodo.19416053>. See `shared/data/ecoli-growth/README.md`.
+Each experiment credits the data it uses in its own `README.md`.
