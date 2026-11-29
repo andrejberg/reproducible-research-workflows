@@ -7,19 +7,17 @@ Add new days at the top, so that the most recent entries come first. Keep each e
 short: what happened, what you decided, what went wrong and what comes next. Details
 belong in the experiment's README.
 
-*The entries below are examples. Replace them with your own.*
+*The two entries below are placeholders that show the format: the newer date comes first.
+Add your own entries above them, then delete the placeholders.*
 
-## 2026-11-04
+## 2000-01-02
 
-- Completed M3: read a CSV file and wrote a processed data file.
-- Problem: the first attempt used an absolute path and failed on another
-  computer.
-- Solution: switched to a relative path from the experiment folder.
-- Next step: visualise the cleaned growth curves and fit a model.
+- [What you did, for example which experiment you worked on.]
+- Decision: [what you decided, and why.]
+- Problem: [what went wrong.] Solution: [how you solved it.]
+- Next step: [what comes next.]
 
-## 2026-11-03
+## 2000-01-01
 
-- Started M1: explored the JupyterLab interface and created the first
-  experiment entry.
-- Decision: use one folder per experiment under `experiments/`.
-- Next step: use Python and an LLM to write and check a small analysis.
+- [What you did.]
+- Next step: [what comes next.]
