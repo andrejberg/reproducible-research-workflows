@@ -239,7 +239,8 @@ def add_experiment(module):
         if added:
             git(PROJECT, "add", "--", *added)
             git(PROJECT, "commit", "-q", "-m", f"Add the missing files of {module}", "--", *added)
-            print(f"Module {module}: copied {', '.join(added)} and committed them in Git.")
+            print(f"Module {module}: copied {', '.join(added)} and committed "
+                  f"{'it' if len(added) == 1 else 'them'} in Git.")
         print(f"Module {module}: its instructions are in {instructions}.")
         return
     copied = not target.exists()
