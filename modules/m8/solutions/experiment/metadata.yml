@@ -1,0 +1,63 @@
+# Structured facts about this experiment. Narrative belongs in README.md.
+# Paths are relative to this folder. Leave a value as null until you know it.
+
+experiment:
+  id: "2026-11-12_microvessel-proteins"   # the same as the folder name
+  title: "Proteins in brain microvessels of 5xFAD mice"
+  date_started: "2026-12-01"          # YYYY-MM-DD
+  date_completed: null
+  author: "Ada Lovelace"
+  status: "in_progress"               # draft | in_progress | completed
+  module: "M8"
+  project: "rrw-workshop"
+  keywords: ["proteomics", "DIA-NN", "brain microvessels", "5xFAD", "mouse"]
+
+# Downloaded at setup; checksum as given by the Zenodo record.
+inputs:
+  - path: "data/raw/5xfad.pg_matrix.tsv"
+    role: "raw_data"                  # raw_data | reference_data | configuration
+    source: "https://doi.org/10.5281/zenodo.18300074"
+    source_version: "published 2026-01-19"
+    licence: "CC-BY-4.0"
+    checksum: "md5:3ec9b6012f918167866f82c55f5872dd"
+  - path: "workflow.toml"
+    role: "configuration"
+  - path: "../../shared/data/zenodo-18300074/raw/jnpl3.pg_matrix.tsv"
+    role: "raw_data"
+    source: "https://doi.org/10.5281/zenodo.18300074"
+    source_version: "published 2026-01-19"
+    licence: "CC-BY-4.0"
+    checksum: "md5:b7d7b8ae7f2eeca339c0a61de53d2042"
+
+code:
+  - path: "code/top_proteins.ipynb"
+    role: "analysis"                  # data_cleaning | analysis | visualisation | workflow
+  - path: "code/top_proteins.py"
+    role: "analysis"
+  - path: "code/protein_summary.py"
+    role: "workflow"
+  - path: "../../shared/code/fetch_record.py"
+    role: "workflow"
+
+outputs:
+  - path: "results/tables/190925_Elena_0022-top-proteins.csv"   # data/processed/<file> or results/<file>
+    role: "table"                     # processed_data | figure | table | report
+  - path: "results/tables/190925_Elena_0027-top-proteins.csv"
+    role: "table"
+  - path: "results/tables/240816_Mikko_0003-top-proteins.csv"
+    role: "table"
+
+software:
+  environment_file: "../../pyproject.toml"
+  lock_file: "../../uv.lock"
+  kernel: "rrw-workshop"
+
+provenance:
+  raw_to_processed: null              # the code that turns raw data into processed data
+  processed_to_results:               # the code that turns processed data into results
+    - "code/protein_summary.py"
+
+reuse:
+  licence: "CC-BY-4.0"
+  contact: null
+  related_experiment: null

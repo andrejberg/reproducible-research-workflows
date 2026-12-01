@@ -3,5 +3,4 @@
 
 input = "data/raw/5xfad.pg_matrix.tsv"   # the protein table from DIA-NN
 tables = "results/tables"                # where the tables go
-figures = "results/figures"              # where the figures go
 top = 10                                 # how many of the most abundant proteins to list

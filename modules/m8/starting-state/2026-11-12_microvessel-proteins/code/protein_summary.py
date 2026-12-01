@@ -14,7 +14,6 @@ import argparse
 import tomllib
 from pathlib import Path
 
-import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
@@ -56,17 +55,6 @@ def top_proteins(annotation, intensities, run, top):
     return table, len(values), float(np.log2(values).median())
 
 
-def plot_intensities(intensities, run, path):
-    """Save a histogram of the log2 intensities of one run to `path`."""
-    figure, axes = plt.subplots()
-    axes.hist(np.log2(intensities[run].dropna()), bins=40)
-    axes.set_xlabel("log2 intensity")
-    axes.set_ylabel("number of proteins")
-    axes.set_title(run)
-    figure.savefig(path, dpi=100, bbox_inches="tight")
-    plt.close(figure)
-
-
 def main():
     with open(CONFIG, "rb") as file:
         config = tomllib.load(file)
@@ -79,7 +67,7 @@ def main():
                         "the script from (default: input in workflow.toml)")
     parser.add_argument("--top", type=int,
                         help="how many proteins to list (default: top in workflow.toml)")
-    # your task: the option --plot
+    # your task: the option --exclude-contaminants
     args = parser.parse_args()
 
     # An option that was not given is None: then the value from workflow.toml applies
@@ -97,6 +85,8 @@ def main():
         parser.error(f"{input_file.name} has no run {args.run}. "
                      f"Its runs are: {', '.join(intensities.columns)}")
 
+    # your task: if --exclude-contaminants is given, drop the contaminants
+
     table, quantified, median = top_proteins(annotation, intensities, args.run, top)
     print(f"{args.run}: {quantified} proteins quantified, median log2 intensity {median:.2f}")
     print(table.to_string(index=False))
@@ -106,8 +96,6 @@ def main():
     output = tables / f"{args.run}-top-proteins.csv"
     table.to_csv(output, index=False)
     print(f"Wrote {output.relative_to(EXPERIMENT)}")
-
-    # your task: if --plot is given, save the histogram with plot_intensities
 
 
 # Runs main() only when the file is run as a script, not when another file imports it
