@@ -1,0 +1,67 @@
+# Structured facts about this experiment. Narrative belongs in README.md.
+# Paths are relative to this folder. Leave a value as null until you know it.
+
+experiment:
+  id: "2026-11-10_ecoli-growth-glucose"   # the same as the folder name
+  title: "E. coli growth across four glucose concentrations"
+  date_started: null                  # YYYY-MM-DD
+  date_completed: null
+  author: null
+  status: "draft"                     # draft | in_progress | completed
+  module: "M6"
+  project: "rrw-workshop"
+  keywords: ["Escherichia coli", "growth curve", "optical density", "glucose", "temperature"]
+
+# The four workbooks are one version of the concept DOI 10.5281/zenodo.16944298,
+# published on 2026-04-04; the record gives no version number. Checksums as listed in
+# the record.
+inputs:
+  - path: "data/raw/Repo0·1pct.xlsx"
+    role: "raw_data"                  # raw_data | reference_data | configuration
+    source: "https://doi.org/10.5281/zenodo.19416053"
+    source_version: "2026-04-04"
+    licence: "CC-BY-4.0"
+    checksum: "md5:d4abd96f8b3cc135eba7f341308baec6"
+  - path: "data/raw/Repo0·5pct.xlsx"
+    role: "raw_data"
+    source: "https://doi.org/10.5281/zenodo.19416053"
+    source_version: "2026-04-04"
+    licence: "CC-BY-4.0"
+    checksum: "md5:bf807e8d5ab42a8adbd863aa2d06d739"
+  - path: "data/raw/Repo1pct.xlsx"
+    role: "raw_data"
+    source: "https://doi.org/10.5281/zenodo.19416053"
+    source_version: "2026-04-04"
+    licence: "CC-BY-4.0"
+    checksum: "md5:b52a4e3556b1d401799a4b43094bf2a5"
+  - path: "data/raw/Repo2pct.xlsx"
+    role: "raw_data"
+    source: "https://doi.org/10.5281/zenodo.19416053"
+    source_version: "2026-04-04"
+    licence: "CC-BY-4.0"
+    checksum: "md5:4b23a459726b4e37260e89a9bf322e98"
+
+code:
+  - path: "code/make_conditions.ipynb"
+    role: "data_cleaning"             # data_cleaning | analysis | visualisation | workflow
+  - path: "code/glucose_tables.ipynb"
+    role: "analysis"
+
+outputs:
+  - path: "data/processed/conditions.csv"   # data/processed/<file> or results/<file>
+    role: "processed_data"            # processed_data | figure | table | report
+
+software:
+  environment_file: "../../pyproject.toml"
+  lock_file: "../../uv.lock"
+  kernel: "rrw-workshop"
+
+provenance:
+  raw_to_processed:                   # the code that turns raw data into processed data
+    - "code/make_conditions.ipynb"
+  processed_to_results: null          # the code that turns processed data into results
+
+reuse:
+  licence: "CC-BY-4.0"
+  contact: null
+  related_experiment: null
