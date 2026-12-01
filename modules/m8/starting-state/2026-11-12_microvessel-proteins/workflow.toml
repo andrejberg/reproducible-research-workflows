@@ -1,0 +1,7 @@
+# Settings for code/protein_summary.py. Paths are relative to the experiment folder.
+# An option given on the command line replaces the value here.
+
+input = "data/raw/5xfad.pg_matrix.tsv"   # the protein table from DIA-NN
+tables = "results/tables"                # where the tables go
+figures = "results/figures"              # where the figures go
+top = 10                                 # how many of the most abundant proteins to list
