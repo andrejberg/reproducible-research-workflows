@@ -1,0 +1,90 @@
+# Structured facts about this experiment. Narrative belongs in README.md.
+# Paths are relative to this folder. Leave a value as null until you know it.
+
+experiment:
+  id: "2026-11-11_nuclei-counts"      # the same as the folder name
+  title: "Nuclei counts in sparse and dense fields"
+  date_started: null                  # YYYY-MM-DD
+  date_completed: null
+  author: null
+  status: "draft"                     # draft | in_progress | completed
+  module: "M7"
+  project: "rrw-workshop"
+  keywords: ["fluorescence microscopy", "cell nuclei", "Hoechst", "U2OS", "segmentation"]
+
+# Eight fields of the 200 in BBBC039v1, sorted into a sparse and a dense set by the
+# number of nuclei. Checksums computed from the files as downloaded from the source.
+inputs:
+  - path: "data/raw/sparse/IXMtest_A24_s9_w152CD6793-DA45-4975-869A-CBD49D645E37.tif"
+    role: "raw_data"                  # raw_data | reference_data | configuration
+    source: "https://bbbc.broadinstitute.org/BBBC039"
+    source_version: "BBBC039v1"
+    licence: "CC0-1.0"
+    checksum: "md5:fe10adbc5ea2bb9834c7ad308aae07ef"
+  - path: "data/raw/sparse/IXMtest_C02_s4_w1661FF37C-AB9B-4038-BDF3-D21DFD2811BE.tif"
+    role: "raw_data"
+    source: "https://bbbc.broadinstitute.org/BBBC039"
+    source_version: "BBBC039v1"
+    licence: "CC0-1.0"
+    checksum: "md5:6e338bf6ab8857f71034ddabd4587901"
+  - path: "data/raw/sparse/IXMtest_N24_s7_w1AC0733FE-E0FD-45B2-930B-FEEAB052DB36.tif"
+    role: "raw_data"
+    source: "https://bbbc.broadinstitute.org/BBBC039"
+    source_version: "BBBC039v1"
+    licence: "CC0-1.0"
+    checksum: "md5:6626b007e9e474b65617c4f228906b41"
+  - path: "data/raw/sparse/IXMtest_P21_s4_w19B7DC88B-10BB-4B51-9A10-9E30285688C1.tif"
+    role: "raw_data"
+    source: "https://bbbc.broadinstitute.org/BBBC039"
+    source_version: "BBBC039v1"
+    licence: "CC0-1.0"
+    checksum: "md5:e3ca3bfc4659fe7d49ddfc8898f08c15"
+  - path: "data/raw/dense/IXMtest_B04_s2_w17C6C7F8D-98F7-422B-92CD-EA61EE813325.tif"
+    role: "raw_data"
+    source: "https://bbbc.broadinstitute.org/BBBC039"
+    source_version: "BBBC039v1"
+    licence: "CC0-1.0"
+    checksum: "md5:1185c75cbdedab988a40992ee6ee0671"
+  - path: "data/raw/dense/IXMtest_C09_s7_w1768A3B0D-47FE-4D77-B1C6-46018E29486F.tif"
+    role: "raw_data"
+    source: "https://bbbc.broadinstitute.org/BBBC039"
+    source_version: "BBBC039v1"
+    licence: "CC0-1.0"
+    checksum: "md5:ec8cc6f63cba3cbbbb78e3ad9e300ebe"
+  - path: "data/raw/dense/IXMtest_I18_s3_w1544C8B7A-E092-4F9D-B8D3-C489638D770F.tif"
+    role: "raw_data"
+    source: "https://bbbc.broadinstitute.org/BBBC039"
+    source_version: "BBBC039v1"
+    licence: "CC0-1.0"
+    checksum: "md5:cc24ece48f0620f87ac206e31ccac98b"
+  - path: "data/raw/dense/IXMtest_N07_s5_w1D30ED7AB-503E-479D-B5BC-B66472568DE2.tif"
+    role: "raw_data"
+    source: "https://bbbc.broadinstitute.org/BBBC039"
+    source_version: "BBBC039v1"
+    licence: "CC0-1.0"
+    checksum: "md5:89b862c40e30888f4f1d178bbfa6f4cc"
+
+code:
+  - path: "code/count_nuclei.ipynb"
+    role: "analysis"                  # data_cleaning | analysis | visualisation | workflow
+  - path: "../../shared/code/image_tools.py"
+    role: "analysis"
+
+outputs:
+  - path: "results/tables/nuclei-counts.csv"   # data/processed/<file> or results/<file>
+    role: "table"                     # processed_data | figure | table | report
+
+software:
+  environment_file: "../../pyproject.toml"
+  lock_file: "../../uv.lock"
+  kernel: "rrw-workshop"
+
+provenance:
+  raw_to_processed: null              # the code that turns raw data into processed data
+  processed_to_results:               # the code that turns processed data into results
+    - "code/count_nuclei.ipynb"
+
+reuse:
+  licence: "CC-BY-4.0"
+  contact: null
+  related_experiment: null
