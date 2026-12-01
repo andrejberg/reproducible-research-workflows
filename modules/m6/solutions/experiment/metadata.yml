@@ -40,17 +40,18 @@ inputs:
     source_version: "2026-04-04"
     licence: "CC-BY-4.0"
     checksum: "md5:4b23a459726b4e37260e89a9bf322e98"
-  - path: "data/raw/conditions.csv"
-    role: "reference_data"
-    source: "the names of the four workbooks and their sheets"
 
 code:
+  - path: "code/make_conditions.ipynb"
+    role: "data_cleaning"             # data_cleaning | analysis | visualisation | workflow
   - path: "code/glucose_tables.ipynb"
-    role: "analysis"                  # data_cleaning | analysis | visualisation | workflow
+    role: "analysis"
 
 outputs:
-  - path: "data/processed/ecoli-growth-glucose-combined.csv"   # data/processed/<file> or results/<file>
+  - path: "data/processed/conditions.csv"   # data/processed/<file> or results/<file>
     role: "processed_data"            # processed_data | figure | table | report
+  - path: "data/processed/ecoli-growth-glucose-combined.csv"
+    role: "processed_data"
   - path: "data/processed/ecoli-growth-glucose.nc"
     role: "processed_data"
 
@@ -60,7 +61,9 @@ software:
   kernel: "rrw-workshop"
 
 provenance:
-  raw_to_processed: "code/glucose_tables.ipynb"   # the code that turns raw data into processed data
+  raw_to_processed:                   # the code that turns raw data into processed data
+    - "code/make_conditions.ipynb"
+    - "code/glucose_tables.ipynb"
   processed_to_results: null          # the code that turns processed data into results
 
 reuse:

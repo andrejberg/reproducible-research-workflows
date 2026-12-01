@@ -43,16 +43,16 @@ temperatures at once.
 
    > `sheets` is a dictionary of pandas tables with keys `(workbook, sheet)`. For each
    > table, keep only `tcultivo (min)` and `Average`, renamed to `time_minutes` and `growth_av`; add
-   > `time_h`, the culture time rounded to the nearest 5 minutes, in hours; merge in
+   > `time_s`, the culture time in seconds as a whole number (integer); merge in
    > `glucose_pct` and `temperature_c` from the row of `conditions` with the same
    > `workbook` and `sheet`. Combine all tables into one table `growth`, print its shape,
    > and write it to `PROCESSED` as `ecoli-growth-glucose-combined.csv`. Create
    > `PROCESSED` if it is missing.
 
    Run it in the cell `# your task: clean and combine …`. You should see `(2601, 5)`:
-   9 sheets of 289 readings. The sheets started a few seconds apart, so the rounding
-   puts all readings on one time axis. After running it find `ecoli-growth-glucose-combined.csv`
-   and open it to check the result.
+   9 sheets of 289 readings. A whole number of seconds is an exact label for a time;
+   minutes or hours with decimals, such as 4.716666, are not. After running it find
+   `ecoli-growth-glucose-combined.csv` and open it to check the result.
 3. Ask for the comparison, for example:
 
    > Group `growth` by `glucose_pct` and `temperature_c` and show the highest `growth_av`
@@ -74,25 +74,27 @@ licence get lost when the file is passed on. Store the growth curves in a file t
 carries this metadata, and discuss what is still missing.
 
 1. Run the three cells below this one and read their comments. The first turns `growth`
-   into the labelled array `growth_av`: you should see its dimensions `glucose_pct: 1`,
-   `temperature_c: 9` and `time_h: 289`. A labelled array names its dimensions and their
-   values, so the second cell selects the curve at 37 °C by its labels, not by position,
-   and plots it. The third gives the array and its time two attributes and plots the curve
-   again: the axis labels now come from the attributes.
+   into the labelled array `growth_av`: you should see its dimensions `temperature_c: 9`
+   and `time_s: 1157`. The sheets started at different seconds, so most times have a
+   reading at only some of the temperatures. The other places in the array hold `nan`
+   (not a number), a missing value. A labelled array names its dimensions and their
+   values, so the second cell selects the curve at 31 °C by its label, not by position,
+   drops the missing values and plots it. The third gives the array and its time two
+   attributes and plots the curve again: the axis labels now come from the attributes.
 2. Ask the LLM for the rest of the metadata and the file, for example:
 
-   > `growth_av` is an xarray DataArray with the dimensions `glucose_pct`,
-   > `temperature_c` and `time_h`. Give it the attributes `source`
+   > `growth_av` is an xarray DataArray with the dimensions `temperature_c` and
+   > `time_s`. Give it the attributes `source`
    > "https://doi.org/10.5281/zenodo.19416053", `licence` "CC-BY-4.0" and `creators`
    > "María Isabel González Siso, Manuel Becerra, Daniel Torrecilla, Ana-María Díaz-Díaz,
-   > Jorge López-Beceiro, Ramón Artiaga". Give `glucose_pct` and `temperature_c` the attribute `units`: "%" and
+   > Jorge López-Beceiro, Ramón Artiaga". Give `temperature_c` the attribute `units`
    > "°C". Save `growth_av` to `PROCESSED` as the netCDF file `ecoli-growth-glucose.nc`.
    > Then load it again with `xr.load_dataarray` as `saved` and print the attributes of
    > `saved` and of its coordinates.
 
    Run it in the cell `# your task: metadata and netCDF file`. netCDF is an open file
    format for labelled arrays that stores the attributes with the data. You should see
-   `long_name` and the attributes you added, and a unit for each of the three
+   `long_name` and the attributes you added, and a unit for each of the two
    coordinates. If you get an error about `netCDF4` or `h5netcdf`, ask the LLM to use
    `engine="scipy"`: the lab writes netCDF with scipy.
 3. In your group, discuss: what would a colleague need to know to reuse
@@ -116,31 +118,44 @@ file what the source leaves out, so that nobody fills the gaps with guesses late
    ```
    <br>
 
+   Each temperature and time now has a reading for four glucose concentrations, so the
+   labelled array needs `glucose_pct` as a third dimension. In the cell
+   `# Turn the table into a labelled array …`, add it to the list:
+
+   ```python
+   growth_av = growth.set_index(["glucose_pct", "temperature_c", "time_s"])["growth_av"].to_xarray()
+   ```
+   <br>
+
    Then run the whole notebook again (Run → Restart Kernel and Run All Cells). Your code
    from EX1 and EX2 now works on all four workbooks: you should see `36 sheets`,
-   `(10404, 5)`, a table of 4 rows and 9 columns, and `glucose_pct: 4` in `growth_av`.
+   `(10404, 5)`, a table of 4 rows and 9 columns, `glucose_pct: 4` in `growth_av`, and
+   four curves in each plot at 31 °C. At 31 °C the four sheets started at the same second,
+   so their curves share one time axis.
 2. Ask the LLM to add the gaps from your EX2 list as attributes, for example:
 
    > Add the attributes `strain`, `medium`, `wavelength` and `blank_correction` to the
-   > xarray DataArray `growth_av`, each with the value "not stated in the source", and
-   > save it again to `PROCESSED` as `ecoli-growth-glucose.nc`.
+   > xarray DataArray `growth_av`, each with the value "not stated in the source", give
+   > its coordinate `glucose_pct` the attribute `units` "%", and save it again to
+   > `PROCESSED` as `ecoli-growth-glucose.nc`.
 
    Run it in the cell `# your task: record the gaps`. Use the names of the gaps your group
    found.
 3. Ask for a check, for example:
 
    > Load `PROCESSED / "ecoli-growth-glucose.nc"` with `xr.load_dataarray` as `check`,
-   > print its attributes, then select 37 °C and plot the four glucose concentrations as
-   > lines over `time_h` with xarray's `.plot.line()`.
+   > print its attributes, then select 31 °C, drop the missing times with
+   > `.dropna("time_s")` and plot the four glucose concentrations as lines over `time_s`
+   > with xarray's `.plot.line()`.
 
    Run it in the cell `# your task: check …`. You should see your gap attributes among
    the attributes, and four growth curves whose y axis reads
-   "optical density, mean of eight wells", whose x axis reads `time_h [h]` and whose
+   "optical density, mean of eight wells", whose x axis reads `time_s [s]` and whose
    legend is titled `glucose_pct [%]`: xarray labels the plot from the attributes stored
    in the file.
 4. In `metadata.yml`, list `ecoli-growth-glucose-combined.csv` and
-   `ecoli-growth-glucose.nc` under `outputs`, name the notebook under `provenance`
-   `raw_to_processed`, and fill in `date_started`, `author` and `status`.
+   `ecoli-growth-glucose.nc` under `outputs`, add `code/glucose_tables.ipynb` under
+   `provenance` `raw_to_processed`, and fill in `date_started`, `author` and `status`.
 5. Add an entry for today at the top of `journal.md` (in `work/rrw-workshop/`): what you
    stored and which gaps you recorded.
 6. Save the notebook and open the Git panel. It should list `glucose_tables.ipynb`,
