@@ -1,0 +1,4 @@
+{
+  "experiment": "2026-11-11_nuclei-counts",
+  "shared": ["code/image_tools.py"]
+}
