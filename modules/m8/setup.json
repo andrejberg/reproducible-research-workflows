@@ -1,0 +1,11 @@
+{
+  "experiment": "2026-11-12_microvessel-proteins",
+  "download": [
+    {
+      "url": "https://zenodo.org/api/records/18300074/files/5xfad.pg_matrix.tsv/content",
+      "md5": "3ec9b6012f918167866f82c55f5872dd",
+      "path": "data/raw/5xfad.pg_matrix.tsv"
+    }
+  ],
+  "shared": ["code/fetch_record.py"]
+}
