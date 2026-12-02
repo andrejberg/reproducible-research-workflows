@@ -37,8 +37,8 @@ one place only.
 
 1. Run the code cells above and the three cells below one by one (Shift + Enter) and read
    their comments. You should see `4 sparse images, 4 dense images` and three mean
-   intensities, but the second and the third are the same, 0.188. Compare the three cells
-   and find the copy-paste slip that causes it.
+   intensities, each with its image, but the second and the third are the same, 0.188.
+   Compare the three cells and find the copy-paste slip that causes it.
 2. Copy the cells `# Paths …` and `# Mean intensity of image 1` into the chat and ask for
    a function, for example:
 
