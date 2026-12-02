@@ -123,6 +123,11 @@ modules/<module>/
   }
   ```
 
+  `shared` is optional too and lists files to add to the project's `shared/` folder, as
+  paths inside it, for example `"shared": ["code/image_tools.py"]`. Their sources are in
+  `starting-state/shared/`. The setup command copies a shared file only where the project
+  does not have it yet, and commits it with the experiment.
+
 - `starting-state/` holds one experiment, which follows the experiment convention in
   `template/README.md`. The setup command copies it to `experiments/` in the project, adds
   the downloads and commits it. A module with downloads needs network access at setup.

@@ -12,7 +12,8 @@
                                         only installs the project's packages and registers
                                         the kernel; the lab runs this at every start
 
-Each module's setup.json says which experiment to add and which files to download for it.
+Each module's setup.json says which experiment to add, which files to download for it, and
+which files to add to the project's shared/ folder.
 Run it as often as you like: it never overwrites what is already there.
 Each run also installs the project's packages with `uv sync` and registers that environment
 as the kernel "Python (rrw-workshop)", so a run after a restart rebuilds both.
@@ -161,17 +162,37 @@ def modules():
 
 
 def read_setup(module):
-    """Return the module's experiment folder and its list of downloads, as setup.json defines them."""
+    """Return the module's experiment folder, its list of downloads and its list of shared
+    files (paths inside shared/), as setup.json defines them."""
     try:
         setup = json.loads((MODULES / module / "setup.json").read_text(encoding="utf-8"))
         source = MODULES / module / "starting-state" / setup["experiment"]
         downloads = [(item["url"], item["md5"], item["path"]) for item in setup.get("download", [])]
+        shared = [str(path) for path in setup.get("shared", [])]
     except (ValueError, KeyError, TypeError) as error:
         sys.exit(f"The file setup.json of module {module} cannot be used ({error!r}). Please tell your tutor.")
     if not source.is_dir():
         sys.exit(f"Module {module} names the experiment {source.name} in setup.json, "
                  "but starting-state/ does not have it. Please tell your tutor.")
-    return source, downloads
+    for path in shared:
+        if not (MODULES / module / "starting-state" / "shared" / path).is_file():
+            sys.exit(f"Module {module} names the shared file {path} in setup.json, "
+                     "but starting-state/shared/ does not have it. Please tell your tutor.")
+    return source, downloads, shared
+
+
+def copy_shared(module, shared):
+    """Copy the module's shared files into the project's shared/ folder where they are missing.
+    Never overwrite a file that is there. Return the paths copied now, relative to the project."""
+    copied = []
+    for path in shared:
+        target = PROJECT / "shared" / path
+        if target.exists():
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(MODULES / module / "starting-state" / "shared" / path, target)
+        copied.append(target.relative_to(PROJECT).as_posix())
+    return copied
 
 
 def download(url, md5, target):
@@ -204,7 +225,7 @@ def copy_instructions(module):
 
 
 def add_experiment(module):
-    source, downloads = read_setup(module)
+    source, downloads, shared = read_setup(module)
     target = PROJECT / "experiments" / source.name
     relative = target.relative_to(PROJECT).as_posix()
     instructions = PROJECT / f"{module.upper()}_INSTRUCTIONS.md"
@@ -212,13 +233,15 @@ def add_experiment(module):
     if target.exists() and git(PROJECT, "ls-files", "--", relative):
         print(f"Module {module}: the experiment folder {target} already exists in Git, "
               "so it was not changed.")
+        added = copy_shared(module, shared)
         if copy_instructions(module):
-            git(PROJECT, "add", "--", instructions.name)
-            git(PROJECT, "commit", "-q", "-m", f"Add the instructions of {module}", "--",
-                instructions.name)
-            print(f"Module {module}: copied its instructions to {instructions} and committed them in Git.")
-        else:
-            print(f"Module {module}: its instructions are in {instructions}.")
+            added.append(instructions.name)
+        if added:
+            git(PROJECT, "add", "--", *added)
+            git(PROJECT, "commit", "-q", "-m", f"Add the missing files of {module}", "--", *added)
+            print(f"Module {module}: copied {', '.join(added)} and committed "
+                  f"{'it' if len(added) == 1 else 'them'} in Git.")
+        print(f"Module {module}: its instructions are in {instructions}.")
         return
     copied = not target.exists()
     missing = [item for item in downloads if not (target / item[2]).exists()]
@@ -243,13 +266,17 @@ def add_experiment(module):
     if missing:
         done += f", downloaded {len(missing)} file(s) into it, checked their checksums"
     paths = [relative]
+    shared_copied = copy_shared(module, shared)
+    if shared_copied:
+        done += f", copied {', '.join(shared_copied)}"
+    paths += shared_copied
     if copy_instructions(module):
         paths.append(instructions.name)
 
     git(PROJECT, "add", "--", *paths)
     # A restored folder can match the last commit, and then there is nothing to commit.
     if git(PROJECT, "status", "--porcelain", "--", *paths):
-        # Commits the experiment and the instructions only. Anything else you have staged stays as it is.
+        # Commits the experiment, its shared files and the instructions only. Anything else you have staged stays as it is.
         git(PROJECT, "commit", "-q", "-m", f"Add the starting state of {module}", "--", *paths)
         print(f"Module {module}: {done} and committed it in Git.")
     else:
