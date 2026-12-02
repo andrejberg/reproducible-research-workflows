@@ -50,8 +50,8 @@ an argument.
    The second command writes `top_proteins.py` next to the notebook, and the third runs it
    from top to bottom. You should see the same lines as in step 1, but no table: in a
    script, only `print` shows something.
-3. Open `top_proteins.py` in the file browser. Copy the lines from
-   `# The run to summarise` to `TOP = 10` into the chat and ask, for example:
+3. Open `top_proteins.py` in the file browser. Copy the lines
+   `RUN = "190925_Elena_0022"` and `TOP = 10` into the chat and ask, for example:
 
    > In my Python script, `RUN` is fixed. Change these lines so that the script takes the
    > run from the command line with `sys.argv`, as in
