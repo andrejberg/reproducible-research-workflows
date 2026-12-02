@@ -20,8 +20,7 @@ first quality check of a run before any comparison between groups.
    spectrometry, one run per mouse, and quantified with DIA-NN (see Data credit).
 2. `code/top_proteins.ipynb` reads DIA-NN's protein table, summarises one run and writes
    its most abundant proteins to `results/tables/`.
-3. `code/protein_summary.py` does the same as a script with command-line options. Its
-   default values are in `workflow.toml`.
+3. `code/protein_summary.py` does the same as a script with command-line options.
 
 ## Files and names
 
@@ -33,7 +32,6 @@ first quality check of a run before any comparison between groups.
     that the run did not quantify the protein.
   - The eight runs are `190925_Elena_0022` to `190925_Elena_0031`. By the source's
     analysis script, the first four are 5xFAD mice and the last four wild-type mice.
-- `workflow.toml` holds the settings of `code/protein_summary.py`.
 - `results/tables/` holds tables the code computes, named after the run, for example
   `190925_Elena_0022-top-proteins.csv`.
 - File names are lowercase, with words joined by hyphens and no spaces. The raw table and
@@ -72,8 +70,7 @@ first quality check of a run before any comparison between groups.
    python code/protein_summary.py 240816_Mikko_0003 --input ../../shared/data/zenodo-18300074/raw/jnpl3.pg_matrix.tsv --exclude-contaminants
    ```
 
-`python code/protein_summary.py --help` lists all options. Their default values are in
-`workflow.toml`.
+`python code/protein_summary.py --help` lists all options and their default values.
 
 ## Limitations and next steps
 

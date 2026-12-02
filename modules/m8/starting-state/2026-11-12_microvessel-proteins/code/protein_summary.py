@@ -6,21 +6,20 @@ Run it in a terminal from the experiment folder, for example:
     python code/protein_summary.py 190925_Elena_0022
     python code/protein_summary.py --help
 
-The default values come from workflow.toml in the experiment folder. An option given on
-the command line replaces them.
+The options --input and --top have default values in the parser. An option given on the
+command line replaces its default.
 """
 
 import argparse
-import tomllib
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
-# The experiment folder, one level above this file in code/. Paths in workflow.toml are
-# relative to it, so the script finds its files from whichever folder you run it.
+# The experiment folder, one level above this file in code/. The default paths start from
+# it, so the script finds its files from whichever folder you run it.
 EXPERIMENT = Path(__file__).resolve().parent.parent
-CONFIG = EXPERIMENT / "workflow.toml"
+TABLES = EXPERIMENT / "results" / "tables"   # where the tables go
 
 # DIA-NN writes six columns about each protein, then one column of intensities per run
 ANNOTATION_COLUMNS = 6
@@ -56,30 +55,20 @@ def top_proteins(annotation, intensities, run, top):
 
 
 def main():
-    with open(CONFIG, "rb") as file:
-        config = tomllib.load(file)
-
     # The command-line options. argparse builds the text of --help from the help strings.
+    # An option that is not given takes the value after default=.
     parser = argparse.ArgumentParser(
         description="Summarise one run of a DIA-NN protein table.")
     parser.add_argument("run", help="the run to summarise, for example 190925_Elena_0022")
-    parser.add_argument("--input", help="the protein table, relative to the folder you run "
-                        "the script from (default: input in workflow.toml)")
-    parser.add_argument("--top", type=int,
-                        help="how many proteins to list (default: top in workflow.toml)")
+    parser.add_argument("--input", default=EXPERIMENT / "data/raw/5xfad.pg_matrix.tsv",
+                        help="the protein table, relative to the folder you run the script "
+                        "from (default: data/raw/5xfad.pg_matrix.tsv in the experiment folder)")
+    parser.add_argument("--top", type=int, default=10,
+                        help="how many proteins to list (default: 10)")
     # your task: the option --exclude-contaminants
     args = parser.parse_args()
 
-    # An option that was not given is None: then the value from workflow.toml applies
-    if args.input is None:
-        input_file = EXPERIMENT / config["input"]
-    else:
-        input_file = Path(args.input)
-    if args.top is None:
-        top = config["top"]
-    else:
-        top = args.top
-
+    input_file = Path(args.input)
     annotation, intensities = read_runs(input_file)
     if args.run not in intensities.columns:
         parser.error(f"{input_file.name} has no run {args.run}. "
@@ -87,13 +76,12 @@ def main():
 
     # your task: if --exclude-contaminants is given, drop the contaminants
 
-    table, quantified, median = top_proteins(annotation, intensities, args.run, top)
+    table, quantified, median = top_proteins(annotation, intensities, args.run, args.top)
     print(f"{args.run}: {quantified} proteins quantified, median log2 intensity {median:.2f}")
     print(table.to_string(index=False))
 
-    tables = EXPERIMENT / config["tables"]
-    tables.mkdir(parents=True, exist_ok=True)
-    output = tables / f"{args.run}-top-proteins.csv"
+    TABLES.mkdir(parents=True, exist_ok=True)
+    output = TABLES / f"{args.run}-top-proteins.csv"
     table.to_csv(output, index=False)
     print(f"Wrote {output.relative_to(EXPERIMENT)}")
 

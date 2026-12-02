@@ -82,10 +82,10 @@ use it. Find out how the script reads its options, and add one.
    `code/protein_summary.py` and find the line `parser.add_argument` of each entry in
    `main()`: `--help` shows the text after `help=`.
 2. Run `python code/protein_summary.py 190925_Elena_0027`, then the same command with
-   `--top 3` at the end. The first lists ten proteins, the value `top` in `workflow.toml`;
-   the second lists three. Find the lines `if args.top is None:` in `main()`: an option
-   you do not give is `None`, and then the value from `workflow.toml` applies. Then try the
-   run `Elena_27`: which `if` gives you the list of runs?
+   `--top 3` at the end. The first lists ten proteins, the second three. Find
+   `default=10` in the line `parser.add_argument("--top", …)`: an option you do not give
+   takes its default value, and `--help` names it. Then try the run `Elena_27`: which `if`
+   gives you the list of runs?
 3. Rows whose `Protein.Group` starts with `Cont_` are contaminants, such as trypsin from
    the sample preparation, not proteins of the mouse. Copy the function `main()` into the
    chat and ask, for example:

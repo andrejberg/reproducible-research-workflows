@@ -10,5 +10,5 @@
   `protein_summary.py --input`: 2667 proteins.
 - Transfer: my notebook that fits the growth curves of one plate reader export would
   become a script `fit_plate.py <export file>`, with the options `--blank-wells` and
-  `--output`, the wavelength and the time unit in a `workflow.toml`, and one table of
-  growth rates per plate as output.
+  `--output`, the wavelength and the time unit as options with default values, and one
+  table of growth rates per plate as output.

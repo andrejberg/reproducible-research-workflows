@@ -52,14 +52,15 @@ examples. The LLM writes different code each time; the results below do not depe
 
 - Step 1: `argparse` builds the usage line and the help from the calls to
   `parser.add_argument`. `run` has no dashes, so it is a positional argument and required;
-  `--input` and `--top` are options. The script finds `workflow.toml` and its paths from
-  its own location (`Path(__file__)`), so it runs from any folder; the commands run it from
-  the experiment folder.
-- Step 2: an option that is not given is `None`, so `if args.top is None:` takes `top`
-  from `workflow.toml`, and `else:` takes the value given. `workflow.toml` holds the
-  settings that stay the same between runs; the command line holds what changes from run
-  to run. The run `Elena_27` is not a column of the table: the `if args.run not in
-  intensities.columns:` stops the script with `parser.error` and lists the runs.
+  `--input` and `--top` are options. The script finds its default paths from its own
+  location (`Path(__file__)`), so it runs from any folder; the commands run it from the
+  experiment folder.
+- Step 2: an option that is not given takes the value after `default=`, so `args.top` is
+  10 without `--top` and 3 with `--top 3`. The defaults are the settings that stay the
+  same between runs; the command line holds what changes from run to run. `--help` shows
+  the defaults because the help strings name them. The run `Elena_27` is not a column of
+  the table: the `if args.run not in intensities.columns:` stops the script with
+  `parser.error` and lists the runs.
 - Step 3: `action="store_true"` makes a flag: it is `False` unless it is given, and takes
   no value. argparse turns the dashes of `--exclude-contaminants` into underscores, so the
   script reads `args.exclude_contaminants`. The `if` keeps the rows whose `Protein.Group`
@@ -83,9 +84,8 @@ examples. The LLM writes different code each time; the results below do not depe
   finds the file, checks it and downloads nothing. The data lives in the project's
   `shared/data/`, not in one experiment, so every experiment can use it, and its
   `README.md` keeps the credit with it.
-- Step 4: `--input` replaces the table from `workflow.toml` for this one run; the other
-  settings still come from `workflow.toml`. The same script works on new data of the same
-  format without a change.
+- Step 4: `--input` replaces the default table for this one run; `--top` keeps its
+  default. The same script works on new data of the same format without a change.
 - Steps 5 and 6: see `experiment/README.md`, `experiment/metadata.yml` and
   `journal-entry.md`.
 - Step 7: the commit holds the completed shared script, the fetched table with its
@@ -99,7 +99,7 @@ Each M8 skill, with the exercise step that practises it:
   value becomes a command-line argument)
 - run a script from the terminal — EX1 2 and 3, EX2 1 to 4, EX3 1 to 4
 - pass parameters via configuration file or command line — EX1 3 (`sys.argv`), EX2 1 and 2
-  (`argparse`, the help text, defaults from `workflow.toml`), EX2 3 (a flag), EX3 2 and 4
+  (`argparse`, the help text, default values), EX2 3 (a flag), EX3 2 and 4
   (`record_id`, `--file`, `--input`)
 - process new input files automatically — EX3 3 (the script fetches only what is missing
   and checks it), EX3 4 (the same script summarises a new table of the same format)

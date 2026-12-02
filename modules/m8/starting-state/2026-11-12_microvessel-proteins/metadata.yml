@@ -20,8 +20,6 @@ inputs:
     source_version: "published 2026-01-19"
     licence: "CC-BY-4.0"
     checksum: "md5:3ec9b6012f918167866f82c55f5872dd"
-  - path: "workflow.toml"
-    role: "configuration"
 
 code:
   - path: "code/top_proteins.ipynb"
