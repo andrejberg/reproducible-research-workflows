@@ -165,6 +165,13 @@ uv run --group jupyter jupyter lab
 It installs JupyterLab into the project's environment and starts it. JupyterLab opens in
 your browser. In both cases, choose the kernel "Python (rrw-workshop)" in your notebooks.
 
+## Template licence
+
+The template this project was made from is public domain
+([CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/)): use and change its
+structure without giving credit. The data in `shared/data/` keeps its own licence (see
+Data credit). Replace this section with your project's own licence when you share it.
+
 ## Data credit
 
 The data in `shared/data/` is by González Siso et al., published under CC BY 4.0 at

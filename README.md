@@ -129,11 +129,18 @@ and the selection of modules taught there.
 
 ## Licence and citation
 
-The materials are licensed under
+The teaching materials are licensed under
 [Creative Commons Attribution 4.0 International (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/);
 the full text is in `LICENSE`. When you reuse them, credit Andrej Berg
 ([ORCID 0000-0002-5232-1995](https://orcid.org/0000-0002-5232-1995)) and link this
 repository. `CITATION.cff` holds the citation metadata.
 
-The example data in `data/` comes from third parties under its own licence (also
-CC BY 4.0). Its README names the creators and the DOI to credit.
+The project template in `template/` is dedicated to the public domain under
+[CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/); the full text is
+in `LICENSES/CC0-1.0.txt`. Use it to structure and document your own research, change it
+as you like, and give no credit. Your project made from the template is yours: CC0 covers
+the template, not what you add to it.
+
+The example data comes from third parties under its own licence, also inside `template/`:
+the data in `data/` and `template/shared/data/` is CC BY 4.0. Its README names the
+creators and the DOI to credit.
