@@ -166,6 +166,10 @@ the full text is in `LICENSE`. When you reuse them, credit Andrej Berg
 ([ORCID 0000-0002-5232-1995](https://orcid.org/0000-0002-5232-1995)) and link this
 repository. `CITATION.cff` holds the citation metadata.
 
+The materials as taught at this workshop are archived on Zenodo as the release
+`2026-11-rmu-v1`: cite them as
+[doi:10.5281/zenodo.24934619](https://doi.org/10.5281/zenodo.24934619).
+
 The project template in `template/` is dedicated to the public domain under
 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/); the full text is
 in `LICENSES/CC0-1.0.txt`. Use it to structure and document your own research, change it
